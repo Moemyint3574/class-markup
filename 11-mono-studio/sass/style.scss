@@ -1,0 +1,436 @@
+//aspect ratio:1032/336;
+//first card: left:0%;top:10%;34(top ka lwat nay dk nay yar/336(height)*100,width:29%; 300(card width)/1032(width)*100
+//second card: left:17%, bottom:4.7%,width:25%
+@use "sass:math";
+@use "sass:map";
+
+// --- Variables ---
+
+// Colors
+$color-text: #475569;
+$color-base: #ffffff;
+$color-accent: #2563eb;
+$color-bg: #f1f5f9;
+$color-white: #ffffff;
+$color-border: #e2e8f0;
+$color-title: #0f172a;
+
+
+// Typography
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+$font-family-mincho: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+
+// Breakpoints
+$breakpoints: (
+    "md": 700px,
+    // 一般的なタブレット
+
+);
+
+// --- Functions ---
+
+// pxをemに変換
+@function em($px-value, $font-size-self: 16) {
+    @return #{math.div($px-value, $font-size-self)}em;
+}
+
+
+// pxをremに変換
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XD/Figmaのトラッキング値をemに変換
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+// 親要素の幅に対する「%」を自動計算
+@function pct($target-px, $parent-px) {
+    @return math.percentage(math.div($target-px, $parent-px));
+}
+
+// --- Mixins ---
+
+// メディアクエリ（モバイルファースト）
+@mixin mq($breakpoint: md) {
+    $width: map.get($breakpoints, $breakpoint);
+
+    @media (width >=$width) {
+        @content;
+    }
+}
+
+// インナーコンテナ幅の指定
+@mixin inner($mw: 1200px, $w: 88%) {
+    max-width: $mw;
+    width: $w;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body {
+    background-color: $color-base ;
+    color: $color-text;
+    font-size: rem(16);
+    font-family: $font-family-gothic;
+    line-height: 1.75;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sec-label {
+    margin-bottom: rem(16);
+    color: $color-accent;
+    font-size: rem(12);
+    font-weight: bold;
+    letter-spacing: ls(120);
+}
+
+.sec-title {
+    margin-bottom: rem(32);
+    color: $color-title;
+    font-size: clamp(rem(26), 2.8vw, rem(40));
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.sec-text {
+    margin-bottom: rem(40);
+    color: $color-text;
+}
+
+.card-label {
+    margin-top: rem(16);
+    margin-bottom: rem(16);
+    color: $color-accent;
+    font-size: rem(11);
+    font-weight: bold;
+    letter-spacing: ls(80);
+    display: inline-block;
+    background-color: $color-bg ;
+    padding: rem(4) rem(10);
+
+}
+
+.card-title {
+    margin-bottom: rem(20);
+    color: $color-title;
+    font-size: clamp(rem(14), 2.5vw, rem(20));
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.card-text {
+    font-size: rem(14);
+    color: $color-text;
+}
+
+.card-img {
+    width: 100%;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: rem(14) rem(28);
+    color: $color-title;
+    font-size: rem(14);
+    font-weight: bold;
+    letter-spacing: ls(50);
+    line-height: 1;
+    border: 1px solid $color-title;
+
+    &:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+    }
+}
+
+.header {
+    padding: rem(20) 0;
+    border-bottom: 1px solid $color-border;
+    background-color: rgba($color-white, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    &__inner {
+        @include inner();
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: rem(24);
+
+        @include mq(md) {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+}
+
+.gnav {
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: rem(12) rem(24);
+    }
+
+    &__link {
+        position: relative;
+        display: inline-block;
+        font-size: rem(14);
+        font-weight: bold;
+        color: $color-text;
+
+        &--active {
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 39px;
+                height: 3px;
+                background-color: $color-text;
+            }
+        }
+    }
+}
+
+.hero {
+    background-image: url("../images/bg_hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    // min-height: 700px;
+
+    &__inner {
+        @include inner();
+    }
+
+    &__text {
+        padding: rem(198) 0;
+        font-size: rem(36);
+        font-weight: bold;
+        color: $color-white;
+        line-height: 1.2;
+        text-align: center;
+
+
+        @include mq(md) {
+            font-size: rem(64);
+        }
+
+        span {
+            font-weight: 900;
+            color: $color-title;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba($color-white, 0.95);
+        }
+    }
+}
+
+.sticky-sec {
+    margin: rem(64) 0;
+
+    @include mq(md) {
+        margin: rem(96) 0;
+    }
+
+    &__inner {
+        @include inner();
+    }
+}
+
+.footer {
+    background-color: $color-title;
+    padding: rem(32);
+
+    &__inner {
+        @include inner();
+    }
+
+    &__copyright {
+        font-size: rem(13);
+        color: $color-base;
+        text-align: center;
+    }
+}
+
+.split-sticky {
+    display: grid;
+    gap: rem(40);
+
+    @include mq(md) {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+    }
+
+    &__side {
+        @include mq(md) {
+            position: sticky;
+            top: rem(100); // ヘッダーの高さ分だけ下から追従させる
+        }
+    }
+
+    &__main {
+        display: grid;
+        row-gap: rem(32);
+    }
+}
+
+.sticky-card {
+    padding: rem(24);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+}
+
+.bento-sec {
+    padding: rem(96) 0;
+    background-color: $color-bg;
+
+    &__inner {
+        @include inner();
+    }
+}
+
+.sec-head {
+    text-align: center;
+}
+
+.bento {
+    display: grid;
+    gap: rem(20);
+
+    @include mq(md) {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: minmax(rem(180), auto);
+    }
+
+    &__item {
+        padding: rem(32);
+        background-color: $color-white;
+        border: 1px solid #E2E8F0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        @include mq(md) {
+            padding: rem(32) rem(32) rem(94);
+        }
+
+        h3 {
+            color: $color-title;
+            font-size: rem(20);
+            font-weight: bold;
+            margin-bottom: rem(15);
+        }
+
+        &--large {
+            background: $color-title;
+            color: $color-white;
+            border: none;
+
+            h3 {
+                color: $color-white;
+                font-size: rem(22);
+            }
+
+            @include mq(md) {
+                padding: rem(32) rem(32) rem(242);
+                grid-row: span 2;
+            }
+
+        }
+
+        &--wide {
+            background-color: $color-accent;
+
+            h3,
+            p {
+                color: $color-white;
+            }
+
+            @include mq(md) {
+                grid-column: span 2;
+            }
+        }
+    }
+}
+
+//about//
+.floating {
+    padding: clamp(rem(64), 1.5vw, rem(96));
+    background-color: $color-bg;
+
+    &__inner {
+        @include inner();
+
+        @include mq(md) {
+            grid-template-columns: 5fr 7fr;
+            column-gap: rem(48);
+        }
+    }
+
+    &__stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: rem(16);
+
+        @include mq(md) {
+            display: block;
+            position: relative;
+            aspect-ratio: 1032/336;
+            //aspect-ratio:weight/height;
+        }
+    }
+
+    &__card {
+        background-color: $color-white;
+        border: 1px solid $color-border;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+        }
+
+        @include mq() {
+            position: absolute;
+            width: 44%;
+
+            &:nth-child(1) {
+                left: 0%;
+                top: 10%;
+                width: 29%;
+            }
+
+            &:nth-child(2) {
+                left: 17%;
+                bottom: 4.7%;
+                width: 25%;
+            }
+
+            &:nth-child(3) {
+                bottom: 4%;
+                left: 14%;
+            }
+
+            &:nth-child(4) {
+                bottom: 10%;
+                right: 0%;
+            }
+        }
+    }
+}
